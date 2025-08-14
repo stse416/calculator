@@ -1,4 +1,4 @@
-// Display value variables
+// Display variables
 let num1;
 let num2;
 let operator;
