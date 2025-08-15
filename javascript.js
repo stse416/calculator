@@ -1,31 +1,65 @@
-// Display variables
 let num1;
 let num2;
 let operator;
+let display = '0';
 
-function operate(operator, a, b) {
-    switch (operator) {
-        case '+': return a + b;
-        case '-': return a - b;
-        case '*': return a * b;
-        case '/': return a / b;
-        default: return 'Operator not found';
+function updateDisplay() {
+    function checkDefined(val) {
+        if (!val) return '';
+        return val;
+    }
+
+    if (num1) display = `${checkDefined(num1)} ${checkDefined(operator)} ${checkDefined(num2)}`.trimEnd();
+
+    document.getElementById('display').innerText = display;
+}
+
+function enterNum(val) {
+    if (operator) {
+        if (num2) num2 = `${num2}${val}`;
+        if (!num2) num2 = val;
+    }
+
+    else if (num1) num1 = `${num1}${val}`;
+    if (!num1) num1 = val;
+
+    updateDisplay();
+}
+
+function enterOperator(newOperator) {
+    if (num2) {
+        num1 = operate(operator, num1, num2);
+        num2 = null;
+    }
+    if (!num1) num1 = 0;
+    operator = newOperator;
+
+    if(newOperator = '=') operator = null;
+    
+    updateDisplay();
+}
+
+
+const add = (a, b) => a + b;
+const subtract = (a, b) => a - b;
+const multiply = (a, b) => a * b;
+const divide = (a, b) => a / b;
+
+function operate(operation, a, b) {
+    switch (operation) {
+        case '+': return add(a, b);
+        case '-': return subtract(a, b);
+        case '*': return multiply(a, b);
+        case '÷': return divide(a, b);
+        case '=': return operate(operator, a, b);
     }
 }
 
-// Add, Subtact, Multiply, Divide
-function add(a, b) {
-    return a + b;
-}
 
-function subtract(a, b) {
-    return a - b;
-}
-
-function multiply(a, b) {
-    return a * b;
-}
-
-function divide(a, b) {
-    return a / b;
-}
+// Event Listeners
+numbers = [...document.getElementsByClassName('number')]
+numbers.forEach(num => {
+    num.addEventListener("click", () => {
+        enterNum(num.innerText);
+    })
+});
