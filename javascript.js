@@ -1,8 +1,11 @@
+// Global data variables
 let num1;
 let num2;
 let operator;
 let display = '0';
 
+
+// Entry / Update
 function updateDisplay() {
     function checkDefined(val) {
         if (!val) return '';
@@ -28,18 +31,19 @@ function enterNum(val) {
 
 function enterOperator(newOperator) {
     if (num2) {
-        num1 = operate(operator, num1, num2);
+        num1 = operate(operator, Number(num1), Number(num2));
         num2 = null;
     }
     if (!num1) num1 = 0;
     operator = newOperator;
 
-    if(newOperator = '=') operator = null;
+    if(newOperator == '=') operator = null;
     
     updateDisplay();
 }
 
 
+// Calculations
 const add = (a, b) => a + b;
 const subtract = (a, b) => a - b;
 const multiply = (a, b) => a * b;
@@ -49,7 +53,7 @@ function operate(operation, a, b) {
     switch (operation) {
         case '+': return add(a, b);
         case '-': return subtract(a, b);
-        case '*': return multiply(a, b);
+        case 'x' || '*': return multiply(a, b);
         case '÷': return divide(a, b);
         case '=': return operate(operator, a, b);
     }
@@ -63,3 +67,10 @@ numbers.forEach(num => {
         enterNum(num.innerText);
     })
 });
+
+operators = [...document.getElementsByClassName('operator')]
+operators.forEach(operator => {
+    operator.addEventListener("click", () => {
+        enterOperator(operator.innerText);
+    })
+}) 
