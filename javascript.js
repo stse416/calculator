@@ -17,6 +17,7 @@ function updateDisplay() {
     }
 
     if (num1 || num1 == 0) displayText = `${num1} ${checkDefined(operator)} ${checkDefined(num2)}`.trimEnd();
+    if (num1 == '') displayText = '0';
 
     display.textContent = displayText;
 }
@@ -36,6 +37,14 @@ function enterNum(val) {
 
     else if (num1) num1 = `${num1}${val}`;
     else if (!num1) num1 = val;
+
+    updateDisplay();
+}
+
+function deleteLast() {
+    if (num2) num2 = String(num2).slice(0, -1);
+    else if (operator) operator = null;
+    else if (!operator) num1 = String(num1.slice(0, -1));
 
     updateDisplay();
 }
@@ -62,7 +71,6 @@ function clearAll() {
     num2 = null;
     operator = null;
     displayText = '0'
-    // lastmodified = null;
     startNewCalc = false;
 
     updateDisplay();
@@ -102,5 +110,8 @@ numberButtons.forEach(num => num.addEventListener("click", () => enterNum(num.te
 const operatorButtons = [...document.getElementsByClassName('operator')]
 operatorButtons.forEach(operator => operator.addEventListener("click", () => enterOperator(operator.textContent))) 
 
-const clearButton = document.getElementById("clear");
-clearButton.addEventListener('click', () => clearAll())
+const clearButton = document.getElementById('clear');
+clearButton.addEventListener('click', () => clearAll());
+
+const backspaceButton = document.getElementById('backspace');
+backspaceButton.addEventListener('click', () => deleteLast());
