@@ -3,6 +3,7 @@ let num1;
 let num2;
 let operator;
 let displayText;
+let decimalPressed = false;
 let startNewCalc = false;
 
 const display = document.getElementById('display');
@@ -21,6 +22,11 @@ function updateDisplay() {
 }
 
 function enterNum(val) {
+    if (val == '.' && decimalPressed == true) return;
+    if (val == '.') {
+        decimalPressed = true;
+        document.getElementById('decimal').classList.add('unavailable');
+    }
     if (startNewCalc) clearAll();
 
     if (operator) {
@@ -46,6 +52,8 @@ function enterOperator(newOperator) {
     operator = newOperator;
     if(newOperator == '=') operator = null;
     
+    decimalPressed = false;
+    document.getElementById('decimal').classList.remove('unavailable');
     updateDisplay();
 }
 
