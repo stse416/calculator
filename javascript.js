@@ -3,7 +3,6 @@ let num1;
 let num2;
 let operator;
 let displayText;
-let decimalPressed = false;
 let startNewCalc = false;
 
 const display = document.getElementById('display');
@@ -12,7 +11,7 @@ const display = document.getElementById('display');
 // Entry / Update
 function updateDisplay() {
     function checkDefined(val) {
-        if (typeof(val) == 'undefined' || val == null) return '';
+        if (typeof(val) == 'undefined' || val == null || val == '=') return '';
         return val;
     }
 
@@ -23,46 +22,46 @@ function updateDisplay() {
 }
 
 function enterNum(val) {
-    if (val == '.' && decimalPressed == true) return;
-    if (val == '.') {
-        decimalPressed = true;
-        document.getElementById('decimal').classList.add('unavailable');
-    }
     if (startNewCalc) clearAll();
 
     if (operator) {
+        if (val == '.' && num2.includes('.')) return;
         if (num2) num2 = `${num2}${val}`;
         if (!num2) num2 = val;
     }
 
-    else if (num1) num1 = `${num1}${val}`;
+    else if (num1) {
+        if (val == '.' && num1.includes('.')) return;
+        num1 = `${num1}${val}`;
+    }
+
     else if (!num1) num1 = val;
 
     updateDisplay();
 }
 
-function deleteLast() {
-    if (num2) num2 = String(num2).slice(0, -1);
-    else if (operator) operator = null;
-    else if (!operator) num1 = String(num1.slice(0, -1));
-
-    updateDisplay();
-}
-
 function enterOperator(newOperator) {
+    if (startNewCalc) startNewCalc = false;
+    if (newOperator == '=' && num2) startNewCalc = true;
+    
     if (num2) {
-        if (newOperator == '=') startNewCalc = true;
         num1 = operate(operator, Number(num1), Number(num2));
         num2 = null;
     }
-
+    
     if (!num1) num1 = 0;
     
     operator = newOperator;
     if(newOperator == '=') operator = null;
     
-    decimalPressed = false;
-    document.getElementById('decimal').classList.remove('unavailable');
+    updateDisplay();
+}
+
+function deleteLast() {
+    if (num2) num2 = String(num2).slice(0, -1);
+    else if (operator) operator = null; 
+    else if (!operator) num1 = String(num1.slice(0, -1));
+
     updateDisplay();
 }
 

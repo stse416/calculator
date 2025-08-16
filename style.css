@@ -74,11 +74,3 @@ button {
     flex-direction: column;
     flex: 1;
 }
-
-.unavailable {
-    background-color: darkgrey;
-
-    &:hover {
-        background-color: darkgrey;
-    }
-}
