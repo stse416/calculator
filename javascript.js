@@ -3,6 +3,7 @@ let num1;
 let num2;
 let operator;
 let displayText;
+let startNewCalc = false;
 
 const display = document.getElementById('display');
 
@@ -20,6 +21,8 @@ function updateDisplay() {
 }
 
 function enterNum(val) {
+    if (startNewCalc) clearAll();
+
     if (operator) {
         if (num2) num2 = `${num2}${val}`;
         if (!num2) num2 = val;
@@ -33,6 +36,7 @@ function enterNum(val) {
 
 function enterOperator(newOperator) {
     if (num2) {
+        if (newOperator == '=') startNewCalc = true;
         num1 = operate(operator, Number(num1), Number(num2));
         num2 = null;
     }
@@ -50,7 +54,8 @@ function clearAll() {
     num2 = null;
     operator = null;
     displayText = '0'
-    lastmodified = null;
+    // lastmodified = null;
+    startNewCalc = false;
 
     updateDisplay();
 }
