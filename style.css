@@ -77,4 +77,8 @@ button {
 
 .unavailable {
     background-color: darkgrey;
+
+    &:hover {
+        background-color: darkgrey;
+    }
 }
