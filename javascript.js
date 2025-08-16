@@ -2,19 +2,21 @@
 let num1;
 let num2;
 let operator;
-let display = '0';
+let displayText;
+
+const display = document.getElementById('display');
 
 
 // Entry / Update
 function updateDisplay() {
     function checkDefined(val) {
-        if (!val) return '';
+        if (typeof(val) == 'undefined' || val == null) return '';
         return val;
     }
 
-    if (num1) display = `${checkDefined(num1)} ${checkDefined(operator)} ${checkDefined(num2)}`.trimEnd();
+    if (num1 || num1 == 0) displayText = `${num1} ${checkDefined(operator)} ${checkDefined(num2)}`.trimEnd();
 
-    document.getElementById('display').innerText = display;
+    display.textContent = displayText;
 }
 
 function enterNum(val) {
@@ -24,7 +26,7 @@ function enterNum(val) {
     }
 
     else if (num1) num1 = `${num1}${val}`;
-    if (!num1) num1 = val;
+    else if (!num1) num1 = val;
 
     updateDisplay();
 }
@@ -34,20 +36,40 @@ function enterOperator(newOperator) {
         num1 = operate(operator, Number(num1), Number(num2));
         num2 = null;
     }
-    if (!num1) num1 = 0;
-    operator = newOperator;
 
+    if (!num1) num1 = 0;
+    
+    operator = newOperator;
     if(newOperator == '=') operator = null;
     
     updateDisplay();
 }
 
+function clearAll() {
+    num1 = null;
+    num2 = null;
+    operator = null;
+    displayText = '0'
+    lastmodified = null;
+
+    updateDisplay();
+}
+
 
 // Calculations
-const add = (a, b) => a + b;
-const subtract = (a, b) => a - b;
-const multiply = (a, b) => a * b;
-const divide = (a, b) => a / b;
+const round = num => (Math.round(num * 10000)/10000)
+const add = (a, b) => round(a + b);
+const subtract = (a, b) => round(a - b);
+const multiply = (a, b) => round(a * b);
+
+const divide = (a, b) => {
+    if (b == 0 || b == '0') {
+        clearAll();
+        return 'Cannot divide by 0';
+    }
+
+    return round(a / b);
+}
 
 function operate(operation, a, b) {
     switch (operation) {
@@ -61,16 +83,11 @@ function operate(operation, a, b) {
 
 
 // Event Listeners
-numbers = [...document.getElementsByClassName('number')]
-numbers.forEach(num => {
-    num.addEventListener("click", () => {
-        enterNum(num.innerText);
-    })
-});
+const numberButtons = [...document.getElementsByClassName('number')]
+numberButtons.forEach(num => num.addEventListener("click", () => enterNum(num.textContent)));
 
-operators = [...document.getElementsByClassName('operator')]
-operators.forEach(operator => {
-    operator.addEventListener("click", () => {
-        enterOperator(operator.innerText);
-    })
-}) 
+const operatorButtons = [...document.getElementsByClassName('operator')]
+operatorButtons.forEach(operator => operator.addEventListener("click", () => enterOperator(operator.textContent))) 
+
+const clearButton = document.getElementById("clear");
+clearButton.addEventListener('click', () => clearAll())
