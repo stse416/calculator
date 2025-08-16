@@ -95,8 +95,10 @@ function operate(operation, a, b) {
     switch (operation) {
         case '+': return add(a, b);
         case '-': return subtract(a, b);
-        case 'x' || '*': return multiply(a, b);
-        case '÷': return divide(a, b);
+        case 'x':
+        case '*': return multiply(a, b);
+        case '÷':
+        case '/': return divide(a, b);
         case '=': return operate(operator, a, b);
     }
 }
@@ -114,3 +116,17 @@ clearButton.addEventListener('click', () => clearAll());
 
 const backspaceButton = document.getElementById('backspace');
 backspaceButton.addEventListener('click', () => deleteLast());
+
+document.addEventListener("keydown", (event) => {
+    let key = event.key;
+    
+    if (key.match(/^[0-9]|\./)) enterNum(key);
+    if (key == 'Backspace') deleteLast();
+    if (key == 'Escape') clearAll();
+    if (key == 'Enter') enterOperator('=');
+
+    if (key.match(/\*|\/|\+|\-/)) {
+        event.preventDefault(); // For '/' key
+        enterOperator(key);
+    }
+})
