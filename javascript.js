@@ -118,6 +118,7 @@ const backspaceButton = document.getElementById('backspace');
 backspaceButton.addEventListener('click', () => deleteLast());
 
 document.addEventListener("keydown", (event) => {
+    event.preventDefault();
     let key = event.key;
     
     if (key.match(/^[0-9]|\./)) enterNum(key);
@@ -126,7 +127,6 @@ document.addEventListener("keydown", (event) => {
     if (key == 'Enter') enterOperator('=');
 
     if (key.match(/\*|\/|\+|\-/)) {
-        event.preventDefault(); // For '/' key
         enterOperator(key);
     }
 })
